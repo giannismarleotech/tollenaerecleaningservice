@@ -77,20 +77,30 @@ if (viewer && typeof viewer.showModal === 'function') {
   }, {passive:true});
 }
 
-// In deze zelfstandige kopie opent de aanvraag in de e-mailapp van de bezoeker.
+// De bezoeker controleert en verstuurt de aanvraag in de eigen e-mailapp.
 const form = document.querySelector('#aanvraag');
 if (form) {
+  const appointment = new URLSearchParams(window.location.search).get('dienst') === 'ramen-wassen';
+  if (appointment) {
+    document.title = 'Afspraak voor ramen wassen | Tollenaere Cleaning Service';
+    document.querySelector('.invitation h1').textContent = 'Ramen laten wassen';
+    document.querySelector('.invitation p').textContent = 'Geef uw gemeente en een voorkeursmoment door. Uw afspraak ligt vast zodra wij het tijdstip met u hebben bevestigd.';
+    form.querySelector('#voorkeur').hidden = false;
+    form.elements.voorkeur.disabled = false;
+    form.elements.bericht.placeholder = 'Uw gemeente en eventuele praktische informatie';
+  }
   form.addEventListener('submit', event => {
     event.preventDefault();
     const data = new FormData(form);
     const lines = [
-      'Beste,', '', 'Ik zou graag een vrijblijvende prijsofferte aanvragen.', '',
+      'Beste,', '', appointment ? 'Ik wil graag een afspraak aanvragen om mijn ramen te laten wassen.' : 'Ik zou graag een vrijblijvende prijsofferte aanvragen.', '',
+      ...(appointment && data.get('voorkeur').trim() ? ['Voorkeursmoment: ' + data.get('voorkeur').trim()] : []),
       data.get('bericht').trim(), '',
       'Naam: ' + [data.get('voornaam').trim(), data.get('achternaam').trim()].filter(Boolean).join(' '),
       'E-mail: ' + data.get('email').trim(),
       'Telefoon: ' + data.get('telefoon').trim()
     ];
-    const subject = encodeURIComponent('Vrijblijvende prijsofferte via de website');
+    const subject = encodeURIComponent(appointment ? 'Afspraakaanvraag ramen wassen – Tollenaere Cleaning Service' : 'Vrijblijvende prijsofferte via de website');
     const body = encodeURIComponent(lines.join('\r\n'));
     const draft = form.getAttribute('action') + '?subject=' + subject + '&body=' + body;
     const status = form.querySelector('.form-info');
