@@ -125,5 +125,25 @@
       </a>
     </div>
   </footer>
-</body>
+<script data-feest="2026">(()=>{
+const [brand,bg,accent,copy]=["Tollenaere Cleaning Service","25292b","bee8fa","Wij wensen je een stralend 2027."];
+const day=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Brussels'});
+if(day<'2026-12-24'||day>'2027-01-03'||window.top!==window||document.querySelector('#feest26,.pdm-noel')||!/^\/(?:index\.html?|nl|en|fr|de|es)?\/?$/i.test(location.pathname))return;
+const lang=document.documentElement.lang.slice(0,2).toLowerCase(),ny=day>='2027',key='feest26'+ny;
+try{if(sessionStorage.getItem(key))return}catch{}
+let [x,y,z,close]=({en:['Merry Christmas!','Happy New Year!',brand==='Marleo Tech'?copy:'Wishing you a bright and joyful 2027.','Close'],fr:['Joyeux Noël !','Bonne année !','Tous nos vœux de bonheur pour 2027.','Fermer'],de:['Frohe Weihnachten!','Frohes neues Jahr!','Alles Gute für 2027.','Schließen'],es:['¡Feliz Navidad!','¡Feliz año nuevo!','Nuestros mejores deseos para 2027.','Cerrar']})[lang]||['Fijne feestdagen!','Gelukkig nieuwjaar!',copy,'Sluiten'];
+if(day>'2026-12-26'&&!ny)x=({en:'Happy holidays!',fr:'Joyeuses fêtes !',de:'Frohe Festtage!',es:'¡Felices fiestas!'})[lang]||x;
+const host=document.createElement('div');host.id='feest26';host.style.cssText='all:initial!important;position:fixed!important;inset:0!important;pointer-events:none!important;z-index:2147482000!important';
+const root=host.attachShadow({mode:'open'});
+root.innerHTML=`<style>
+*{box-sizing:border-box}section{pointer-events:auto;position:absolute;left:50%;bottom:max(24px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(434px,94vw);padding:19px 36px 20px 103px;border-radius:20px;overflow:hidden;color:#fff;background:radial-gradient(ellipse at 2% 5%,#${accent}45,transparent 58%),#${bg};box-shadow:0 12px 45px #0004,inset 0 0 0 1px #${accent}80;font:14px/1.35 system-ui;animation:open .6s ease-out}strong{font:600 clamp(21px,5.6vw,27px)/1.2 Georgia,serif;letter-spacing:-.6px;display:block;margin:4px 0}small{color:color-mix(in srgb,#${accent} 60%,white);font:700 10px/1.2 system-ui;letter-spacing:1.55px;text-transform:uppercase}button{position:absolute;top:0;right:0;width:38px;height:40px;border:none;background:none;pointer-events:auto;color:white;font:22px Arial;cursor:pointer}button:hover{color:#${accent}}svg{position:absolute;top:0;left:0;width:98px}g{animation:shine 3s ease-in-out infinite alternate}i{position:absolute;top:-12px;width:5px;height:5px;background:white;border-radius:50%;box-shadow:0 0 6px #${accent};animation:fall 8s linear both}
+@keyframes open{from{opacity:0;transform:translate(-50%,25px)}}@keyframes fall{to{transform:translate(24px,110vh);opacity:0}}@keyframes shine{from{opacity:.55}}
+@media(max-width:450px){section{bottom:calc(68px + env(safe-area-inset-bottom));padding:15px 31px 16px 76px;font-size:13px}svg{width:74px}small{letter-spacing:1px;font-size:9px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}i{display:none}}@media print{section,i{display:none}}</style>
+<section aria-label="${brand}"><svg aria-hidden="true" viewBox="0 0 100 130"><defs><radialGradient id="glass" cx=".28" cy=".2" r=".8"><stop stop-color="#fff"/><stop offset=".23" stop-color="#${accent}"/><stop offset="1" stop-color="#${bg}"/></radialGradient><path id="star" d="M0 -9 Q1 -1 7 0 Q1 1 0 9 Q-1 1 -7 0 Q-1 -1 0 -9" fill="#ffe4a3"/></defs><path d="M39 0V43M77 0V20" stroke="#f8d48e"/><path stroke="#f8d48e" stroke-width="7" d="M34 43h10M74 19h6"/><circle cx="77" cy="33" r="12" fill="url(#glass)" stroke="#ffedbf"/><circle cx="39" cy="72" r="27" fill="url(#glass)" stroke="#ffe0a2"/><path stroke="#fff4cc" stroke-width="1.5" fill="none" d="M39 72v-17m-5 5 5 4 5-4"/>${[60,120,180,240,300].map(a=>'<path transform="rotate('+a+' 39 72)" fill="none" stroke="#fff4cc" stroke-width="1.5" d="M39 72v-17m-5 5 5 4 5-4"/>').join('')}<g><use href="#star" x="16" y="28"/><use href="#star" x="83" y="83"/><use href="#star" x="60" y="109"/></g></svg><small>${brand}</small><strong>${ny?y:x}</strong>${z}<button aria-label="${close}">&times;</button></section>`;
+function hide(){host.remove();try{sessionStorage.setItem(key,'1')}catch{}}
+root.querySelector('button').onclick=hide;
+if(!document.querySelector('[class*="snowflake"],[id*="snow"],[class*="snowfall"]'))for(let j=0;j<28;j++){const f=document.createElement('i');f.style.cssText='left:'+Math.random()*98+'%;opacity:'+(.35+Math.random()*.55)+';animation-delay:'+Math.random()*5+'s;scale:'+(.45+Math.random());root.append(f)}
+let tries=0;setTimeout(function show(){if([...document.querySelectorAll('dialog[open],[aria-modal="true"]')].some(e=>e.getClientRects().length&&getComputedStyle(e).visibility!=='hidden')&&tries++<15)return setTimeout(show,1000);if(scrollY>250)return;document.body.append(host);setTimeout(hide,15000)},3600)
+})()</script></body>
 </html>
