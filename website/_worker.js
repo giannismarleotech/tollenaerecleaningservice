@@ -28,7 +28,9 @@ export default {
           'X-Cleaning-Site':site
         })
         if(!u.hostname.endsWith('.pages.dev')&&!u.hostname.endsWith('.workers.dev'))headers.delete('X-Robots-Tag')
-        return new Response(request.method==='HEAD'?null:response.body,{headers})
+        const live=new Response(request.method==='HEAD'?null:response.body,{headers})
+        if(page!=='/'||request.method!=='GET'||Date.now()>=Date.parse('2027-01-03T23:00:00Z'))return live
+        return new HTMLRewriter().on("body",{element(el){el.append('<script defer src="/feest26.js"></script>',{html:true})}}).transform(live)
       }
     }catch{ /* Gebruik de statische kopie als de beheerdienst niet reageert. */ }
     const original=await env.ASSETS.fetch(request)
